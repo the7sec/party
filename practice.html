@@ -280,13 +280,13 @@ function tiles(q,answer){const box=$("tiles");box.textContent="";box.className="
  const n=q?q.t.length:4;box.dataset.n=n;[...Array(n).keys()].forEach(k=>{const t=el("div","tile"),f=el("div","face2");t.style.setProperty("--i",k);f.style.cssText=`--note:${["#FFE45C","#CFE8F7","#FFC2D1","#C9F0D2"][k%4]};--r:${[-3,2,-1,3][k%4]}deg`;
   if(q){const m=img(q.t[k]);m.alt=q.alt[k];f.append(m)}else f.append(el("b","","？"));t.append(f,el("div","cap",answer?q.a[k]:""));box.append(t)})}
 function tick(){const d=new Date,h=d.getHours()%12,m=d.getMinutes(),x=d.getSeconds();[["hh",h*30+m/2],["mm",m*6+x/10],["ss",x*6]].forEach(([c,a])=>document.querySelectorAll("."+c).forEach(e=>e.setAttribute("transform",`rotate(${a} 250 160)`)))}
-const TARGET=new Date("2027-01-07T12:00:00+08:00"),CLOSE=new Date("2027-01-06T00:00:00+08:00").getTime();
+const TARGET=new Date("2027-01-07T11:45:00+08:00"),CLOSE=new Date("2027-01-06T00:00:00+08:00").getTime();
 function star(){const o=$("joinStage");o.querySelector(".star")?.remove();const s=el("div","star");s.append(svg(av),el("b","",av));o.append(s)}
 function club(o){o.innerHTML=office(true);lights(o)}
 club($("waitStage"));club($("joinStage"));star();
 AV.forEach((a,n)=>{const b=el("button",n?"":"on");b.append(svg(a),a);b.onclick=()=>{av=a;[...$("avs").children].forEach(x=>x.className=x===b?"on":"");star()};$("avs").append(b)});
 [["黃色卷宗夾",13],["紅色卷宗夾",32],["藍筆",50],["鉛筆",68],["綠色卷宗夾",87]].forEach(([n,x],k)=>{const p=el("div","pet");p.style.cssText=`left:${x}%;top:${k%2?93:89}%;width:23%;z-index:90`;const v=svg(n);v.style.animationDelay=-k*.23+"s";p.append(v);$("waitStage").append(p)});
-const cd=el("div","cd");cd.innerHTML='<p id="cdTitle">距離尾牙開趴還有</p><div class="nums">'+["天","時","分","秒"].map(u=>`<div><b></b>${u}</div>`).join("")+'</div><small>116 年 1 月 7 日（四）中午 12:00</small>';$("waitStage").append(cd);
+const cd=el("div","cd");cd.innerHTML='<p id="cdTitle">距離尾牙開趴還有</p><div class="nums">'+["天","時","分","秒"].map(u=>`<div><b></b>${u}</div>`).join("")+'</div><small>116 年 1 月 7 日（四）中午 11:45</small>';$("waitStage").append(cd);
 function countdown(){const t=Math.max(0,Math.floor((TARGET-Date.now())/1000));[t/86400,t%86400/3600,t%3600/60,t%60].forEach((v,k)=>{cd.querySelectorAll("b")[k].textContent=String(Math.floor(v)).padStart(2,"0")});if(!t)$("cdTitle").textContent="開趴啦！"}
 countdown();setInterval(countdown,1000);tick();setInterval(tick,1000);
 // ===== 連線 =====
